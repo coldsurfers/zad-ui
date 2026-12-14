@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>zad-ui — yung zad 디자인 시스템</title>
+    <!-- 첫 그림 전에 테마를 고른다. 순서는 useThemeMode 와 같다(고른 값 → 기기 설정 → night). -->
+    <script>
+      var stored = null
+      try {
+        stored = localStorage.getItem('yz-theme')
+      } catch {}
+      document.documentElement.dataset.zadTheme =
+        stored === 'night' || stored === 'bone'
+          ? stored
+          : matchMedia('(prefers-color-scheme: light)').matches
+            ? 'bone'
+            : 'night'
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

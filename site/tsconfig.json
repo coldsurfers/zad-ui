@@ -1,0 +1,24 @@
+{
+  "include": ["**/*.ts", "**/*.tsx"],
+  "exclude": ["node_modules", "dist"],
+  "compilerOptions": {
+    "strict": true,
+    "esModuleInterop": true,
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "types": ["node", "vite/client"],
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "target": "ES2022",
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true,
+    "paths": {
+      "@coldsurfers/zad-ui": ["../packages/zad-ui/src/index.ts"],
+      "@coldsurfers/zad-ui/fonts": ["../packages/zad-ui/src/fonts.ts"],
+      "@coldsurfers/zad-ui/tokens": ["../packages/zad-ui/src/tokens/index.ts"]
+    }
+  }
+}

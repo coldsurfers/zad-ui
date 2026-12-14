@@ -1,0 +1,21 @@
+{
+  "name": "zad-ui-repo",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.4.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @coldsurfers/zad-ui-site dev",
+    "build": "pnpm --filter @coldsurfers/zad-ui build && pnpm --filter @coldsurfers/zad-ui-site build",
+    "check": "biome ci . && pnpm -r check:type && pnpm -r test",
+    "changeset": "changeset",
+    "release": "pnpm --filter @coldsurfers/zad-ui build && changeset publish"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.0",
+    "@changesets/changelog-github": "^0.7.0",
+    "@changesets/cli": "^2.31.0"
+  }
+}

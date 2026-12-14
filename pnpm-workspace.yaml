@@ -1,0 +1,8 @@
+packages:
+  - packages/*
+  - site
+catalog:
+  react: ^19.2.8
+  react-dom: ^19.2.8
+  "@types/react": ^19.2.7
+  "@types/react-dom": ^19.2.3

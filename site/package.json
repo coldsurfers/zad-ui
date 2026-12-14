@@ -1,0 +1,29 @@
+{
+  "name": "@coldsurfers/zad-ui-site",
+  "private": true,
+  "type": "module",
+  "description": "ui.coldsurf.io — zad-ui 문서 사이트. 부품은 패키지 소스를 직접 문다.",
+  "scripts": {
+    "dev": "vite --port 5180 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 5180 --strictPort",
+    "check:type": "tsc --noEmit",
+    "deploy": "vite build && wrangler deploy"
+  },
+  "dependencies": {
+    "@coldsurfers/zad-ui": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vanilla-extract/css": "^1.21.2",
+    "@vanilla-extract/vite-plugin": "^5.2.6",
+    "@vitejs/plugin-react": "^6.0.5",
+    "typescript": "~5.9.3",
+    "vite": "^8.2.0",
+    "wrangler": "^4.173.1"
+  }
+}
