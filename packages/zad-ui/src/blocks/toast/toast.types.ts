@@ -6,7 +6,7 @@ export type ToastAction = {
 }
 
 export type ToastProps = ComponentProps<'div'> & {
-  /** 줄바꿈(`\n`)을 그대로 보인다. */
+  /** 줄바꿈(`\n`)을 그대로 보입니다. */
   message: string
   /** 되돌릴 수 있으면 UNDO. */
   action?: ToastAction

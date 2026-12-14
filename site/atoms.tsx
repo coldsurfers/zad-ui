@@ -36,11 +36,11 @@ function ThemePick() {
 /** 01 ATOMS. */
 export const atoms: ComponentGroup = {
   title: '01 ATOMS',
-  note: '제일 작은 부품이다. 다른 부품 안에 들어간다.',
+  note: '제일 작은 부품입니다. 다른 부품 안에 들어갑니다.',
   docs: [
     {
       component: 'Button',
-      note: '행동 하나. Focus 는 키보드로 왔을 때 보이는 fg 2px 테두리다. Hover · Focus 는 마우스 · Tab 으로 확인. 예시 문구.',
+      note: '행동 하나. Focus 는 키보드로 왔을 때 보이는 fg 2px 테두리입니다. Hover · Focus 는 마우스 · Tab 으로 확인. 예시 문구.',
       code: `import { Button, ButtonLink, Mark } from '@coldsurfers/zad-ui'
 
 <Button variant="primary">LISTEN</Button>
@@ -48,7 +48,7 @@ export const atoms: ComponentGroup = {
 <Button variant="text">LISTEN</Button>
 <Button variant="outline" icon={<Mark name="google" />}>GOOGLE</Button>
 
-// 주소로 가는 버튼은 a 로 그린다
+// 주소로 가는 버튼은 a 로 그립니다
 <ButtonLink variant="outline" href="/me">ME</ButtonLink>`,
       Demo: () => (
         <>
@@ -97,7 +97,7 @@ export const atoms: ComponentGroup = {
     },
     {
       component: 'Icon',
-      note: '24px 선 아이콘 여섯 개. 글자 버튼이 먼저이고, 아이콘은 줄 끝 · 닫기 · 재생에만 쓴다.',
+      note: '24px 선 아이콘 여섯 개. 글자 버튼이 먼저이고, 아이콘은 줄 끝 · 닫기 · 재생에만 씁니다.',
       code: `import { Icon } from '@coldsurfers/zad-ui'
 
 // name: arrow-up-right · arrow-right · check · close · play · pause
@@ -121,7 +121,7 @@ export const atoms: ComponentGroup = {
     },
     {
       component: 'Mark',
-      note: '남의 브랜드 표식 둘. 색은 그 브랜드가 정한 값 그대로다(Apple 은 글자 색). 로그인 버튼 앞에만 쓴다.',
+      note: '남의 브랜드 표식 둘. 색은 그 브랜드가 정한 값 그대로입니다(Apple 은 글자 색). 로그인 버튼 앞에만 씁니다.',
       code: `import { Button, Mark } from '@coldsurfers/zad-ui'
 
 <Button variant="outline" icon={<Mark name="google" />}>GOOGLE</Button>
@@ -138,7 +138,7 @@ export const atoms: ComponentGroup = {
     },
     {
       component: 'FollowButton',
-      note: '팀 따라가기. 누르면 Following 으로 바뀌고, 다음 공연이 잡히는 날 메일이 간다.',
+      note: '팀 따라가기. 누르면 Following 으로 바뀌고, 다음 공연이 잡히는 날 메일이 갑니다.',
       code: `import { FollowButton } from '@coldsurfers/zad-ui'
 
 const [following, setFollowing] = useState(false)
@@ -160,7 +160,7 @@ const [following, setFollowing] = useState(false)
     },
     {
       component: 'Input',
-      note: '메일 받기와 검색. 안내 문구와 입력값을 따로 둔다. 오류도 분홍 한 색으로 낸다. 예시 문구.',
+      note: '메일 받기와 검색. 안내 문구와 입력값을 따로 둡니다. 오류도 분홍 한 색으로 냅니다. 예시 문구.',
       code: `import { Input } from '@coldsurfers/zad-ui'
 
 <Input label="EMAIL" type="email" placeholder="메일 주소" />
@@ -190,7 +190,7 @@ const [following, setFollowing] = useState(false)
     },
     {
       component: 'Skeleton',
-      note: '불러오는 동안 글자 한 줄 자리. 막대는 대문자 높이, 폭은 부르는 쪽이 정한다. 천천히 숨 쉬고, 움직임 줄이기면 멈춘다.',
+      note: '불러오는 동안 글자 한 줄 자리. 막대는 대문자 높이, 폭은 부르는 쪽이 정합니다. 천천히 숨 쉬고, 움직임 줄이기면 멈춥니다.',
       code: `import { Skeleton } from '@coldsurfers/zad-ui'
 
 // variant 는 대신하는 글자 스타일 이름
@@ -208,7 +208,7 @@ const [following, setFollowing] = useState(false)
     },
     {
       component: 'Checkbox',
-      note: '약관 동의 한 줄. 필수 · 선택 꼬리표는 끌 수 있다. 문서로 가는 글은 인스턴스에서 밑줄을 긋는다.',
+      note: '약관 동의 한 줄. 필수 · 선택 꼬리표는 끌 수 있습니다. 문서로 가는 글은 인스턴스에서 밑줄을 긋습니다.',
       code: `import { Checkbox } from '@coldsurfers/zad-ui'
 
 <Checkbox label="이용약관" tag="필수" defaultChecked />
@@ -229,10 +229,10 @@ const [following, setFollowing] = useState(false)
     },
     {
       component: 'ThemeToggle',
-      note: 'night · bone 고르기. 고른 쪽은 분홍 네모와 fg, 안 고른 쪽은 빈 네모와 fg-3. 데스크톱은 Site nav, 모바일은 Menu sheet 의 Has theme 로 켠다.',
+      note: 'night · bone 고르기. 고른 쪽은 분홍 네모와 fg, 안 고른 쪽은 빈 네모와 fg-3. 데스크톱은 Site nav, 모바일은 Menu sheet 의 Has theme 로 켭니다.',
       code: `import { ThemeToggle, useThemeMode } from '@coldsurfers/zad-ui'
 
-// 처음엔 기기 설정을 따르고, 고르면 기억한다
+// 처음엔 기기 설정을 따르고, 고르면 기억합니다
 const [mode, setMode] = useThemeMode()
 
 <ThemeToggle value={mode} onChange={setMode} />`,

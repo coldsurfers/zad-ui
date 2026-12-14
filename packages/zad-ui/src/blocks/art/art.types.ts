@@ -20,6 +20,6 @@ export type ArtCandidate = ArtImage | ArtType
 export type ArtProps = ComponentProps<'div'> &
   ArtSources & {
     size: ArtSize
-    /** 팀 이름. 그림이 없으면 이 글자로 칸을 채운다. */
+    /** 팀 이름. 그림이 없으면 이 글자로 칸을 채웁니다. */
     name: string
   }

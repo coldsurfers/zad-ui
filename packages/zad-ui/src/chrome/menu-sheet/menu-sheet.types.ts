@@ -11,12 +11,12 @@ export type NavAccount = NavLink | { label: string; onClick: () => void }
 
 export type MenuSheetProps = Omit<ComponentProps<'dialog'>, 'open' | 'onClose' | 'ref'> & {
   open: boolean
-  /** CLOSE · Esc · 링크 누름에서 부른다. */
+  /** CLOSE · Esc · 링크 누름에서 부릅니다. */
   onClose: () => void
   brand: string
   links: NavLink[]
   account: NavAccount
   note: ReactNode
-  /** 넘기면 아래 칸 맨 위에 테마 토글을 놓는다. */
+  /** 넘기면 아래 칸 맨 위에 테마 토글을 놓습니다. */
   theme?: ThemeChoice
 }
