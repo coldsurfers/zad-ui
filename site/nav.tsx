@@ -38,7 +38,7 @@ const guide: NavSection = {
       href: '/css',
       title: 'CSS 변수만 쓰기',
       description:
-        '정적 HTML · PDF 처럼 React 가 없는 곳은 tokens.css 한 장을 문다. 글꼴은 Google Fonts 의 Montserrat · Noto Sans KR 로 받는다.',
+        '정적 HTML · PDF 처럼 React 가 없는 곳은 tokens.css 한 장을 불러옵니다. 글꼴은 Google Fonts 의 Montserrat · Noto Sans KR 로 받습니다.',
       body: <CssOnly />,
     },
   ],
@@ -50,13 +50,14 @@ const foundations: NavSection = {
     {
       href: '/tokens',
       title: '토큰',
-      description: '부품은 역할 색만 쓴다. 테마를 바꾸면 같은 이름에 다른 값이 들어간다.',
+      description: '부품은 역할 색만 씁니다. 테마를 바꾸면 같은 이름에 다른 값이 들어갑니다.',
       body: <Foundations />,
     },
     {
       href: '/type',
       title: '글자',
-      description: 'Montserrat 와 Noto Sans KR. 대문자 스타일은 글자 상자를 대문자 높이로 자른다.',
+      description:
+        'Montserrat 와 Noto Sans KR. 대문자 스타일은 글자 상자를 대문자 높이로 자릅니다.',
       body: <TypeScale />,
     },
   ],

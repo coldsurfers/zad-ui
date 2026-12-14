@@ -147,11 +147,11 @@ function DialogSpecimen() {
 /** 04 CHROME. Site nav · Footer 는 화면 폭 768px 에서 갈린다. */
 export const chrome: ComponentGroup = {
   title: '04 CHROME',
-  note: '모든 화면의 위와 아래다. 데스크톱과 모바일을 한 세트의 변형으로 둔다. 화면 폭 768px 에서 갈리니 창 폭을 바꿔 본다.',
+  note: '모든 화면의 위와 아래입니다. 데스크톱과 모바일을 한 세트의 변형으로 둡니다. 화면 폭 768px 에서 갈리니 창 폭을 바꿔 보세요.',
   docs: [
     {
       component: 'SiteNav',
-      note: '맨 위. 모바일 글자 버튼도 높이 48 이다. MENU 는 Menu sheet 를 연다. 예시 문구.',
+      note: '맨 위. 모바일 글자 버튼도 높이 48 입니다. MENU 는 Menu sheet 를 엽니다. 예시 문구.',
       code: `import { SiteNav, useThemeMode } from '@coldsurfers/zad-ui'
 
 const [mode, setMode] = useThemeMode()
@@ -165,7 +165,7 @@ const [mode, setMode] = useThemeMode()
   ]}
   // 로그인 전은 창을 여는 버튼, 뒤는 링크 { href: '/me', label: 'ME' }
   account={{ label: 'LOG IN', onClick: openLogin }}
-  // 없으면 SEARCH 를 그리지 않는다
+  // 없으면 SEARCH 를 그리지 않습니다
   onSearch={openSearch}
   note="공연 정보 KOPIS"
   theme={{ value: mode, onChange: setMode }}
@@ -196,7 +196,7 @@ const [mode, setMode] = useThemeMode()
           </Specimen>
           <Specimen
             name="site-nav-theme"
-            caption="Has theme — 고르면 이 칸이 그 테마로 바뀐다. 처음엔 기기 설정, 고르면 기억"
+            caption="Has theme — 고르면 이 칸이 그 테마로 바뀝니다. 처음엔 기기 설정, 고르면 기억"
             width={1000}
           >
             <SiteNavThemeSpecimen />
@@ -206,7 +206,7 @@ const [mode, setMode] = useThemeMode()
     },
     {
       component: 'Footer',
-      note: '맨 아래. 위는 브랜드 · 한 줄 · 문의와 링크 열, 아래 줄은 법무 둘과 출처 · 저작권. 개인정보 처리방침은 약관보다 밝다. 예시 문구.',
+      note: '맨 아래. 위는 브랜드 · 한 줄 · 문의와 링크 열, 아래 줄은 법무 둘과 출처 · 저작권. 개인정보 처리방침은 약관보다 밝습니다. 예시 문구.',
       code: `import { Footer } from '@coldsurfers/zad-ui'
 
 <Footer
@@ -214,7 +214,7 @@ const [mode, setMode] = useThemeMode()
   tagline="들을 팀과 갈 공연"
   contact={{ href: 'mailto:hello@example.com', label: '문의 hello@example.com' }}
   columns={[{ title: 'BROWSE', links: [{ href: '/teams', label: '팀' }] }]}
-  // 법무 둘 대신 links={[{ href, label }]} 를 둘 수도 있다
+  // 법무 둘 대신 links={[{ href, label }]} 를 둘 수도 있습니다
   legal={{
     terms: { href: '/terms', label: '이용약관' },
     privacy: { href: '/privacy', label: '개인정보 처리방침' },
@@ -238,10 +238,10 @@ const [mode, setMode] = useThemeMode()
     },
     {
       component: 'MenuSheet',
-      note: '모바일 MENU 가 여는 전체 화면 메뉴. Esc · CLOSE 로 닫힌다. 예시 문구.',
+      note: '모바일 MENU 가 여는 전체 화면 메뉴. Esc · CLOSE 로 닫힙니다. 예시 문구.',
       code: `import { MenuSheet } from '@coldsurfers/zad-ui'
 
-// Site nav 가 MENU 로 직접 연다. 따로 쓸 때만 부른다
+// Site nav 가 MENU 로 직접 엽니다. 따로 쓸 때만 부릅니다
 <MenuSheet
   open={open}
   onClose={() => setOpen(false)}
@@ -251,14 +251,14 @@ const [mode, setMode] = useThemeMode()
   note="공연 정보 KOPIS"
 />`,
       Demo: () => (
-        <Specimen name="menu-sheet-open" caption="dialog 상자는 열린 뒤 menu-sheet 로 잰다">
+        <Specimen name="menu-sheet-open" caption="dialog 상자는 열린 뒤 menu-sheet 로 잽니다">
           <MenuSheetSpecimen />
         </Specimen>
       ),
     },
     {
       component: 'Dialog',
-      note: '화면 위에 뜨는 창(로그인). 데스크톱은 가운데 440 창, 뒤는 bg 88% 막. 모바일은 화면 전체 시트. 내용은 Content 칸에 넣는다.',
+      note: '화면 위에 뜨는 창(로그인). 데스크톱은 가운데 440 창, 뒤는 bg 88% 막. 모바일은 화면 전체 시트. 내용은 Content 칸에 넣습니다.',
       code: `import { Button, Dialog, Input } from '@coldsurfers/zad-ui'
 
 const ref = useRef<HTMLDialogElement>(null)
@@ -276,7 +276,7 @@ const ref = useRef<HTMLDialogElement>(null)
   <Button variant="primary">SEND CODE</Button>
 </Dialog>`,
       Demo: () => (
-        <Specimen name="dialog-open" caption="dialog 상자는 열린 뒤 dialog 로 잰다">
+        <Specimen name="dialog-open" caption="dialog 상자는 열린 뒤 dialog 로 잽니다">
           <DialogSpecimen />
         </Specimen>
       ),

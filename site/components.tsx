@@ -55,7 +55,7 @@ function PropsRows({ table }: { table: PropsTable }) {
       {table.element && (
         <Text variant="meta" tone="fg-3">
           그 밖의 <code className={styles.inlineCode}>{`<${table.element}>`}</code> 속성은 루트
-          엘리먼트로 그대로 간다.
+          엘리먼트로 그대로 갑니다.
         </Text>
       )}
     </>

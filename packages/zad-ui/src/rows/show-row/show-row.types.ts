@@ -11,7 +11,7 @@ export type ShowRowWhen =
       time?: never
     }
   | {
-      /** `20:00` · `TBA`. 날짜 칸에 혼자 선다. */
+      /** `20:00` · `TBA`. 날짜 칸에 혼자 섭니다. */
       time: string
       month?: never
       day?: never
@@ -23,7 +23,7 @@ export type ShowRowProps = ComponentProps<'div'> &
     headline: ReactNode
     /** 공연장. */
     detail: ReactNode
-    /** 글자 색만 바꾼다. 버튼은 `action` 으로 따로 넣는다. */
+    /** 글자 색만 바꿉니다. 버튼은 `action` 으로 따로 넣습니다. */
     status: ShowStatus
     action?: ReactNode
   }

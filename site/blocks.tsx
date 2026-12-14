@@ -48,18 +48,18 @@ function ToastSpecimen({ duration }: { duration?: number }) {
 /** 03 BLOCKS. */
 export const blocks: ComponentGroup = {
   title: '03 BLOCKS',
-  note: '줄과 부품을 묶은 덩어리다. 여러 화면에 되풀이되는 것만 올렸다.',
+  note: '줄과 부품을 묶은 덩어리입니다. 여러 화면에 되풀이되는 것만 올렸습니다.',
   docs: [
     {
       component: 'Art',
-      note: '그림 칸. 사진 > 다음 공연 포스터 > 최근 포스터 > 글자 순으로 고른다. 포스터는 원본 그대로(FIT). 예시 포스터 KOPIS · 사진은 생성 이미지.',
+      note: '그림 칸. 사진 > 다음 공연 포스터 > 최근 포스터 > 글자 순으로 고릅니다. 포스터는 원본 그대로(FIT). 예시 포스터 KOPIS · 사진은 생성 이미지.',
       code: `import { Art } from '@coldsurfers/zad-ui'
 
-// 있는 것 중 앞에 오는 하나를 그린다. 사진이 안 열리면 다음 것으로 넘어간다
+// 있는 것 중 앞에 오는 하나를 그립니다. 사진이 안 열리면 다음 것으로 넘어갑니다
 <Art size="hero" name="MUD CATHEDRAL" photo={photo} nextPoster={poster} />
 <Art size="thumb" name="MUD CATHEDRAL" recentPoster={poster} />
 
-// 그림이 없으면 이름을 글자로 그린다
+// 그림이 없으면 이름을 글자로 그립니다
 <Art size="thumb" name="MUD CATHEDRAL" />`,
       Demo: () => (
         <>
@@ -94,7 +94,7 @@ export const blocks: ComponentGroup = {
 
 <PickNote quote="두 번째 곡 끝에서 손을 멈췄어요." picker="@zad" date="12.08" />
 
-// 서명 라벨은 바꿀 수 있다(기본 PICKED BY)
+// 서명 라벨은 바꿀 수 있습니다(기본 PICKED BY)
 <PickNote quote="…" picker="Paul" date="09.26" byLabel="FROM" />`,
       Demo: () => (
         <Specimen name="pick-note" caption="Pick note" width={360}>
@@ -113,7 +113,7 @@ export const blocks: ComponentGroup = {
 
 const [following, setFollowing] = useState(false)
 
-// show 를 비우면 「다음 공연 없음」으로 그린다
+// show 를 비우면 「다음 공연 없음」으로 그립니다
 <NextShow
   show={{ month: 'JAN', day: '17', headline: 'Seoul', detail: 'Venue TBA', ticketsHref: 'https://example.com' }}
   following={following}
@@ -139,7 +139,7 @@ const [following, setFollowing] = useState(false)
     },
     {
       component: 'Toast',
-      note: '한 일에 대한 짧은 대답. 4초 뒤 사라진다. 예시 문구.',
+      note: '한 일에 대한 짧은 대답. 4초 뒤 사라집니다. 예시 문구.',
       code: `import { Toast } from '@coldsurfers/zad-ui'
 
 {open && (
@@ -151,7 +151,7 @@ const [following, setFollowing] = useState(false)
 )}`,
       Demo: () => (
         <>
-          <Specimen name="toast" caption="놀이터에선 10분 동안 둔다" width={400}>
+          <Specimen name="toast" caption="놀이터에선 10분 동안 둡니다" width={400}>
             <ToastSpecimen duration={600_000} />
           </Specimen>
           <Specimen name="toast-auto" caption="기본 4초 뒤 닫힘" width={400}>

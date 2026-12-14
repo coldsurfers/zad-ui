@@ -14,7 +14,7 @@ const post = {
 /** 02 ROWS. */
 export const rows: ComponentGroup = {
   title: '02 ROWS',
-  note: '목록 한 줄이다. 좌우 여백 없이 그려 두고, 감싸는 틀이 여백을 준다.',
+  note: '목록 한 줄입니다. 좌우 여백 없이 그려 두고, 감싸는 틀이 여백을 줍니다.',
   docs: [
     {
       component: 'TrackRow',
@@ -42,7 +42,7 @@ export const rows: ComponentGroup = {
       note: '공연 한 건. 지난 공연은 Past. RECAP 은 지금 숨김. 예시 문구.',
       code: `import { Button, ShowRow } from '@coldsurfers/zad-ui'
 
-// status: on-sale · sold-out · past. 버튼은 줄이 아니라 부르는 쪽이 넣는다
+// status: on-sale · sold-out · past. 버튼은 줄이 아니라 부르는 쪽이 넣습니다
 <ShowRow
   month="JAN"
   day="17"
@@ -94,14 +94,14 @@ export const rows: ComponentGroup = {
     },
     {
       component: 'TeamRow',
-      note: '팀 한 줄. 그림 칸 56×80 에 포스터를 잘라내지 않고 맞춰 넣는다. 예시 문구 · 예시 포스터 KOPIS.',
+      note: '팀 한 줄. 그림 칸 56×80 에 포스터를 잘라내지 않고 맞춰 넣습니다. 예시 문구 · 예시 포스터 KOPIS.',
       code: `import { Art, TeamRow } from '@coldsurfers/zad-ui'
 
 <TeamRow
   art={<Art size="thumb" name="MUD CATHEDRAL" nextPoster={poster} />}
   name="MUD CATHEDRAL"
   meta="SLUDGE · SEOUL"
-  reason="느린데 무겁지 않다. 두 번째 곡에서 멈췄다."
+  reason="느린데 무겁지 않아요. 두 번째 곡에서 멈췄어요."
   next="01.17 SAT"
 />`,
       Demo: () => (
@@ -111,7 +111,7 @@ export const rows: ComponentGroup = {
               art={<Art size="thumb" name="MUD CATHEDRAL" nextPoster={poster} />}
               name="MUD CATHEDRAL"
               meta="SLUDGE · SEOUL"
-              reason="느린데 무겁지 않다. 두 번째 곡에서 멈췄다."
+              reason="느린데 무겁지 않아요. 두 번째 곡에서 멈췄어요."
               next="01.17 SAT"
             />
           </Specimen>
@@ -120,7 +120,7 @@ export const rows: ComponentGroup = {
               art={<Art size="thumb" name="MUD CATHEDRAL" />}
               name="MUD CATHEDRAL"
               meta="SLUDGE · SEOUL"
-              reason="느린데 무겁지 않다. 두 번째 곡에서 멈췄다. 세 번째 곡은 처음부터 끝까지 같은 코드 하나로 버틴다. 그게 이상하게 지루하지 않다. 네 번째 곡에서 다시 멈췄다."
+              reason="느린데 무겁지 않아요. 두 번째 곡에서 멈췄어요. 세 번째 곡은 처음부터 끝까지 같은 코드 하나로 버텨요. 그게 이상하게 지루하지 않아요. 네 번째 곡에서 다시 멈췄어요."
             />
           </Specimen>
           <Specimen name="team-row-name-only" caption="장르 · 이유 없음" width={640}>
@@ -131,7 +131,7 @@ export const rows: ComponentGroup = {
     },
     {
       component: 'TicketLink',
-      note: '예매처 한 곳이 한 줄이다. 90일 안 공연 1,648건 중 24% 가 예매처 2곳 이상(실측). 예시 가격.',
+      note: '예매처 한 곳이 한 줄입니다. 90일 안 공연 1,648건 중 24% 가 예매처 2곳 이상(실측). 예시 가격.',
       code: `import { TicketLink } from '@coldsurfers/zad-ui'
 
 <TicketLink seller="놀유니버스" price="전석 44,000원" href="https://example.com" />`,
@@ -143,7 +143,7 @@ export const rows: ComponentGroup = {
     },
     {
       component: 'PostRow',
-      note: '글 한 줄. 줄 전체가 링크다. 요약은 한 줄 말줄임이고 768px 아래에선 숨는다. 예시 문구.',
+      note: '글 한 줄. 줄 전체가 링크입니다. 요약은 한 줄 말줄임이고 768px 아래에선 숨습니다. 예시 문구.',
       code: `import { PostRow } from '@coldsurfers/zad-ui'
 
 <PostRow

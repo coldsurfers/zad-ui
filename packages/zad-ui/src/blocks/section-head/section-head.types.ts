@@ -11,6 +11,6 @@ export type SectionHeadProps = ComponentProps<'div'> & {
   title: string
   /** 제목 옆 한 줄 메모. */
   note?: string
-  /** 없으면 오른쪽 링크를 숨긴다. */
+  /** 없으면 오른쪽 링크를 숨깁니다. */
   link?: SectionHeadLink
 }
