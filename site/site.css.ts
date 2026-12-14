@@ -150,7 +150,7 @@ export const rule = style({
   backgroundColor: vars.color.line,
 })
 
-/** 옆 목차를 띄우는 폭. 768 에서 띄우면 표본 칸이 400 대로 좁아진다. */
+/** 사이드바를 띄우는 폭. 768 에서 띄우면 표본 칸이 400 대로 좁아진다. */
 const wide = 'screen and (min-width: 1024px)'
 
 const focusRing = {
@@ -162,34 +162,7 @@ const focusRing = {
 
 const hoverBrand = { '(hover: hover)': { selectors: { '&:hover': { color: vars.color.brand } } } }
 
-/** 부품 목록. 한 줄 전체가 링크다. */
-export const list = style({
-  display: 'flex',
-  flexDirection: 'column',
-  margin: 0,
-  padding: 0,
-  listStyle: 'none',
-})
-
-export const item = style({
-  display: 'grid',
-  gap: vars.space.xs,
-  paddingBlock: vars.space.md,
-  color: vars.color.fg,
-  textDecoration: 'none',
-  boxShadow: `inset 0 calc(${vars.border.hair} * -1) 0 0 ${vars.color.line}`,
-  selectors: focusRing,
-  '@media': {
-    [media.desktop]: {
-      gridTemplateColumns: '200px minmax(0, 1fr)',
-      alignItems: 'start',
-      gap: vars.space.md,
-    },
-    ...hoverBrand,
-  },
-})
-
-/** 부품 문서 — 옆 목차와 본문. */
+/** 모든 페이지의 틀 — 사이드바와 본문. */
 export const docs = style({
   display: 'grid',
   '@media': {
@@ -244,16 +217,6 @@ export const docHead = style({
   gap: vars.space.md,
 })
 
-export const kicker = style([
-  textStyle.label,
-  {
-    color: vars.color.brand,
-    textDecoration: 'none',
-    selectors: focusRing,
-    '@media': { '(hover: hover)': { selectors: { '&:hover': { color: vars.color.fg } } } },
-  },
-])
-
 /** 이전 · 다음. 위에 가는 선 하나. */
 export const pager = style({
   display: 'flex',
@@ -271,4 +234,28 @@ export const pagerLink = style({
   textDecoration: 'none',
   selectors: { ...focusRing, '&:last-child': { alignItems: 'flex-end' } },
   '@media': hoverBrand,
+})
+
+/** 모바일 목차. 사이드바가 숨는 폭에서 본문 맨 위에 접어 둔다. */
+export const mobileToc = style({
+  boxShadow: `inset 0 calc(${vars.border.hair} * -1) 0 0 ${vars.color.line}`,
+  '@media': { [wide]: { display: 'none' } },
+})
+
+export const mobileTocSummary = style([
+  textStyle.label,
+  {
+    paddingBlock: vars.space.md,
+    color: vars.color.fg,
+    cursor: 'pointer',
+    listStyle: 'none',
+    selectors: { ...focusRing, '&::-webkit-details-marker': { display: 'none' } },
+  },
+])
+
+export const mobileTocList = style({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: vars.space.lg,
+  paddingBlockEnd: vars.space.lg,
 })

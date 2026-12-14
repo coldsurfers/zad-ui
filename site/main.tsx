@@ -1,34 +1,18 @@
 import '@coldsurfers/zad-ui/fonts'
 import { Footer, SiteNav, useThemeMode } from '@coldsurfers/zad-ui'
-import { type ComponentType, type ReactNode, StrictMode, useEffect } from 'react'
+import { StrictMode, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ComponentIndex, ComponentPage, findDoc } from './components'
-import { CssOnly, Foundations, Intro, TypeScale } from './docs'
+import { DocsLayout, links, pageAt, pageIndex } from './nav'
 import * as styles from './site.css'
-
-/** 주소 하나에 페이지 하나. 링크는 평범한 `<a>` 이고, 없는 파일 주소는 SPA 폴백이 index.html 을 준다. */
-const pages: Record<string, { label: string; Page: ComponentType }> = {
-  '/tokens': { label: 'TOKENS', Page: Foundations },
-  '/type': { label: 'TYPE', Page: TypeScale },
-  '/components': { label: 'COMPONENTS', Page: ComponentIndex },
-  '/css': { label: 'CSS', Page: CssOnly },
-}
-
-const links = Object.entries(pages).map(([href, { label }]) => ({ href, label }))
 
 const note = 'Figma yungzad-ui 시트와 같은 이름 · 같은 예시'
 
-/** 주소 → 탭 제목 · 페이지. 부품은 `/components/:slug`, 모르는 주소는 첫 화면(설치). */
-function route(path: string): { title?: string; page: ReactNode } {
-  const known = pages[path]
-  if (known) return { title: known.label, page: <known.Page /> }
-  const doc = findDoc(path.match(/^\/components\/([\w-]+)$/)?.[1] ?? '')
-  if (doc) return { title: doc.title, page: <ComponentPage doc={doc} /> }
-  return { page: <Intro /> }
-}
-
-const { title, page } = route(location.pathname.replace(/\/+$/, ''))
-if (title) document.title = `${title} — zad-ui`
+/** 링크는 평범한 `<a>` 이고, 없는 파일 주소는 SPA 폴백이 index.html 을 준다. 옛 `/components` 는 첫 부품으로 바꿔 단다. */
+const asked = location.pathname.replace(/\/+$/, '') || '/'
+const path = asked === '/components' ? '/components/button' : asked
+if (path !== asked) history.replaceState(null, '', path)
+const at = pageIndex(path)
+if (at > 0) document.title = `${pageAt(at).label} — zad-ui`
 
 function Site() {
   const [mode, setMode] = useThemeMode()
@@ -46,7 +30,9 @@ function Site() {
         note={note}
         theme={{ value: mode, onChange: setMode }}
       />
-      <main className={styles.page}>{page}</main>
+      <main className={styles.page}>
+        <DocsLayout at={at} />
+      </main>
       <Footer
         brand="ZAD-UI"
         tagline="yung zad 디자인 시스템"

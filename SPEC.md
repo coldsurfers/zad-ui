@@ -17,7 +17,7 @@ packages/zad-ui/
     atoms/ rows/ blocks/ chrome/   부품 23종 — Figma 시트 묶음과 같은 이름
     fonts.ts      Montserrat · Noto Sans KR 를 무는 선택 진입점
   scripts/tokens-css.ts   tokens.css 생성기(+ 테스트)
-site/             ui.coldsurf.io — / 소개 · 설치 · /tokens · /type · /components(목록) · /components/:slug(부품 23종) · /css
+site/             ui.coldsurf.io — 사이드바 하나에 GUIDE(/ 설치 · /tokens · /type · /css)와 부품 23종(/components/:slug)
 ```
 
 ## 진입점
@@ -70,6 +70,7 @@ changesets → GitHub Packages. changeset 이 쌓인 채 main 에 오르면 vers
 | 2026-12-14 | 사이트의 `#` 섹션을 주소별 페이지(`/tokens` · `/type` · `/components` · `/css`)로 나눴다. 라우터 없이 `location.pathname` 으로 고르고 링크는 평범한 `<a>` 다. 모르는 주소는 첫 화면 | 사용자 요청(12-14). 정적 문서라 페이지 이동은 새로 불러와도 된다. 없는 파일 주소는 wrangler SPA 폴백이 index.html 을 준다 |
 | 2026-12-14 | 사이트 `<html>` 테마는 `<head>` 에 박은 `tokens.css`(빌드 때 `buildTokensCss`) + `data-zad-theme` 로 한다. 속성은 `<head>` 한 줄 스크립트가 첫 그림 전에 달고(고른 값 → 기기 설정 → night), 고르면 `useThemeMode` 값으로 바꾼다. `useRootTheme(themeClass)` 는 사이트에서 뺐다 | 정적 SPA 라 테마 class 를 JS 번들이 단다. 그 전 첫 그림은 변수가 비어 흰 바탕이었다가 바뀌었다(리로드 · 페이지 이동마다 번쩍임, 실측). VE class 이름은 빌드 해시라 `themeBootScript` 를 HTML 에 미리 넣을 수 없다 |
 | 2026-12-14 | 부품을 `/components/:slug` 한 장씩으로 나눴다. 묶음 파일(atoms · rows · blocks · chrome)이 `ComponentDoc { title · note · code · Demo }` 목록을 내고, 주소는 제목에서 만든다(`THEME TOGGLE` → `theme-toggle`). 문서는 묶음 · 이름 · 설명 · CODE · EXAMPLES · 이전/다음, 1024px 위에서 옆 목차 | 사용자 요청(12-14). 코드 조각은 표본 JSX 에서 옮겨 적었다(글이라 타입 검사는 안 받는다) |
+| 2026-12-14 | `/components` 목록 페이지를 없애고 모든 페이지를 사이드바 하나로 묶었다(`nav.tsx`). GUIDE 넷 다음에 부품 묶음 넷, 이전 · 다음도 이 순서로 잇는다. 1024px 아래에서는 본문 맨 위 INDEX 접기. 옛 `/components` 는 첫 부품으로 바꿔 단다 | 사용자 요청(12-14) |
 | 2026-12-14 | CSS 변수 접두(`--yz-`) · localStorage 키(`yz-theme`)는 그대로 둔다 | Figma 변수 코드 이름이 `--yz-` 다. 바꾸려면 Figma 코드 문법과 소비처를 같이 옮겨야 해서 따로 정한다(남은 결정) |
 
 ## 남은 결정
