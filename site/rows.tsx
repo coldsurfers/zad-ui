@@ -17,7 +17,7 @@ export const rows: ComponentGroup = {
   note: '목록 한 줄이다. 좌우 여백 없이 그려 두고, 감싸는 틀이 여백을 준다.',
   docs: [
     {
-      title: 'TRACK ROW',
+      component: 'TrackRow',
       note: '앨범 수록곡 한 줄. 듣는 중이면 Playing. 예시 문구.',
       code: `import { TrackRow } from '@coldsurfers/zad-ui'
 
@@ -38,7 +38,7 @@ export const rows: ComponentGroup = {
       ),
     },
     {
-      title: 'SHOW ROW',
+      component: 'ShowRow',
       note: '공연 한 건. 지난 공연은 Past. RECAP 은 지금 숨김. 예시 문구.',
       code: `import { Button, ShowRow } from '@coldsurfers/zad-ui'
 
@@ -93,7 +93,7 @@ export const rows: ComponentGroup = {
       ),
     },
     {
-      title: 'TEAM ROW',
+      component: 'TeamRow',
       note: '팀 한 줄. 그림 칸 56×80 에 포스터를 잘라내지 않고 맞춰 넣는다. 예시 문구 · 예시 포스터 KOPIS.',
       code: `import { Art, TeamRow } from '@coldsurfers/zad-ui'
 
@@ -130,7 +130,7 @@ export const rows: ComponentGroup = {
       ),
     },
     {
-      title: 'TICKET LINK',
+      component: 'TicketLink',
       note: '예매처 한 곳이 한 줄이다. 90일 안 공연 1,648건 중 24% 가 예매처 2곳 이상(실측). 예시 가격.',
       code: `import { TicketLink } from '@coldsurfers/zad-ui'
 
@@ -142,7 +142,7 @@ export const rows: ComponentGroup = {
       ),
     },
     {
-      title: 'POST ROW',
+      component: 'PostRow',
       note: '글 한 줄. 줄 전체가 링크다. 요약은 한 줄 말줄임이고 768px 아래에선 숨는다. 예시 문구.',
       code: `import { PostRow } from '@coldsurfers/zad-ui'
 

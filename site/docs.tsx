@@ -8,8 +8,7 @@ import {
   type TextVariant,
   textValues,
 } from '@coldsurfers/zad-ui'
-import pkg from '../packages/zad-ui/package.json'
-import { Code, Group, Section } from './sheet'
+import { Code, Section } from './sheet'
 import * as styles from './site.css'
 
 const install = `# .npmrc — 토큰은 read:packages 권한, 파일에 적지 말고 환경 변수로
@@ -52,25 +51,17 @@ const samples: Record<TextVariant, string> = {
   'body-ko': '가장 가까운 공연부터 보여 드려요. 놓치기 전에 알림을 걸어 두세요.',
 }
 
-/** 첫 화면 — 이름 · 한 줄 · 설치 · 쓰는 법. */
+/** 시작하기 — 설치 · 쓰는 법. */
 export function Intro() {
   return (
-    <section className={styles.intro}>
-      <Text as="h1" variant="display">
-        ZAD-UI
-      </Text>
-      <Text variant="body-ko" tone="fg-2" className={styles.lead}>
-        yung zad 의 디자인 시스템입니다. night · bone 두 테마, 글자 10종, 부품 23종을 React 부품과
-        CSS 변수 한 장으로 냅니다.
-      </Text>
-      <Text variant="meta" tone="fg-3">
-        {pkg.name} · v{pkg.version}
-      </Text>
-      <div className={styles.columns}>
+    <>
+      <Section title="설치" note="GitHub Packages 에 있다. 레지스트리를 적고 받는다.">
         <Code>{install}</Code>
+      </Section>
+      <Section title="쓰기" note="글꼴을 한 번 물고, 테마 안에서 부품을 쓴다.">
         <Code>{usage}</Code>
-      </div>
-    </section>
+      </Section>
+    </>
   )
 }
 
@@ -82,11 +73,8 @@ function Swatch({ color }: { color: string }) {
 export function Foundations() {
   const roles = Object.keys(colorModes.night) as ColorRole[]
   return (
-    <Group
-      title="TOKENS"
-      note="부품은 역할 색만 쓴다. 테마를 바꾸면 같은 이름에 다른 값이 들어간다."
-    >
-      <Section title="COLOR" note="왼쪽 night · 오른쪽 bone. 이름은 CSS 변수 이름이다.">
+    <>
+      <Section title="색" note="왼쪽 night · 오른쪽 bone. 이름은 CSS 변수 이름이다.">
         <dl className={styles.table}>
           {roles.map((role) => (
             <div key={role} className={styles.row}>
@@ -105,7 +93,7 @@ export function Foundations() {
           ))}
         </dl>
       </Section>
-      <Section title="SPACE" note="간격 8단. 여백은 이 값으로만 낸다.">
+      <Section title="간격" note="간격 8단. 여백은 이 값으로만 낸다.">
         <dl className={styles.table}>
           {Object.entries(space).map(([key, value]) => (
             <div key={key} className={styles.row}>
@@ -123,7 +111,7 @@ export function Foundations() {
         </dl>
       </Section>
       <Section
-        title="BORDER · RADIUS"
+        title="선 · 모서리"
         note="선은 둘, 모서리는 0 하나. 선은 높이에 더하지 않는다(inset)."
       >
         <dl className={styles.table}>
@@ -142,7 +130,7 @@ export function Foundations() {
           ))}
         </dl>
       </Section>
-    </Group>
+    </>
   )
 }
 
@@ -150,10 +138,7 @@ export function Foundations() {
 export function TypeScale() {
   const variants = Object.keys(textValues) as TextVariant[]
   return (
-    <Group
-      title="TYPE"
-      note="Montserrat 와 Noto Sans KR. 대문자 스타일은 글자 상자를 대문자 높이로 자른다."
-    >
+    <div className={styles.typeList}>
       {variants.map((variant) => {
         const value = textValues[variant]
         return (
@@ -166,18 +151,11 @@ export function TypeScale() {
           </div>
         )
       })}
-    </Group>
+    </div>
   )
 }
 
 /** CSS ONLY — React 없는 페이지가 변수 한 장만 무는 법. */
 export function CssOnly() {
-  return (
-    <Group
-      title="CSS ONLY"
-      note="정적 HTML · PDF 처럼 React 가 없는 곳은 tokens.css 한 장을 문다. 글꼴은 Google Fonts 의 Montserrat · Noto Sans KR 로 받는다."
-    >
-      <Code>{cssOnly}</Code>
-    </Group>
-  )
+  return <Code>{cssOnly}</Code>
 }

@@ -1,4 +1,4 @@
-import { Text } from '@coldsurfers/zad-ui'
+import props from 'virtual:zad-props'
 import type { ReactNode } from 'react'
 import { atoms } from './atoms'
 import { blocks } from './blocks'
@@ -7,112 +7,93 @@ import { ComponentPage } from './components'
 import { CssOnly, Foundations, Intro, TypeScale } from './docs'
 import { rows } from './rows'
 import { slugOf } from './sheet'
-import * as styles from './site.css'
 
-type DocPage = { href: string; label: string; page: ReactNode }
+export const repo = 'https://github.com/coldsurfers/zad-ui'
 
-type NavSection = { title: string; pages: DocPage[] }
+/** 문서 한 장. 사이드바 · 머리 · 검색 · 이전/다음이 모두 이 모양 하나를 읽는다. */
+export type DocPage = {
+  href: string
+  title: string
+  /** 제목 아래 한 줄. 검색 · 이전/다음 카드에도 쓴다. */
+  description: string
+  /** 사이드바 묶음 이름. 머리 맨 위 빵부스러기가 된다. */
+  section?: string
+  /** GitHub 의 부품 폴더. */
+  source?: string
+  body: ReactNode
+}
 
-/** 사이드바 한 줄 = 페이지 한 장. 안내 넷 다음에 부품 묶음 넷이 시트 순서대로 온다. */
-const sections: NavSection[] = [
-  {
-    title: 'GUIDE',
-    pages: [
-      { href: '/', label: 'INSTALL', page: <Intro /> },
-      { href: '/tokens', label: 'TOKENS', page: <Foundations /> },
-      { href: '/type', label: 'TYPE', page: <TypeScale /> },
-      { href: '/css', label: 'CSS ONLY', page: <CssOnly /> },
-    ],
-  },
-  ...[atoms, rows, blocks, chrome].map((group) => ({
-    title: group.title,
-    pages: group.docs.map((doc) => ({
+type NavSection = { title?: string; pages: Omit<DocPage, 'section'>[] }
+
+const guide: NavSection = {
+  pages: [
+    {
+      href: '/',
+      title: '시작하기',
+      description:
+        'yung zad 의 디자인 시스템입니다. night · bone 두 테마, 글자 10종, 부품 23종을 React 부품과 CSS 변수 한 장으로 냅니다.',
+      body: <Intro />,
+    },
+    {
+      href: '/css',
+      title: 'CSS 변수만 쓰기',
+      description:
+        '정적 HTML · PDF 처럼 React 가 없는 곳은 tokens.css 한 장을 문다. 글꼴은 Google Fonts 의 Montserrat · Noto Sans KR 로 받는다.',
+      body: <CssOnly />,
+    },
+  ],
+}
+
+const foundations: NavSection = {
+  title: 'FOUNDATIONS',
+  pages: [
+    {
+      href: '/tokens',
+      title: '토큰',
+      description: '부품은 역할 색만 쓴다. 테마를 바꾸면 같은 이름에 다른 값이 들어간다.',
+      body: <Foundations />,
+    },
+    {
+      href: '/type',
+      title: '글자',
+      description: 'Montserrat 와 Noto Sans KR. 대문자 스타일은 글자 상자를 대문자 높이로 자른다.',
+      body: <TypeScale />,
+    },
+  ],
+}
+
+/** 부품 묶음 넷 — 시트 순서 그대로. 소스 폴더는 Props 타입이 선언된 곳이다. */
+const components: NavSection[] = [atoms, rows, blocks, chrome].map((group) => ({
+  title: group.title,
+  pages: group.docs.map((doc) => {
+    const table = props[doc.component]
+    return {
       href: `/components/${slugOf(doc)}`,
-      label: doc.title,
-      page: <ComponentPage doc={doc} group={group.title} />,
-    })),
-  })),
-]
+      title: doc.component,
+      description: doc.note,
+      source: table && `${repo}/tree/main/${table.source}`,
+      body: <ComponentPage doc={doc} />,
+    }
+  }),
+}))
 
-/** 이전 · 다음은 묶음 경계를 넘어 사이드바 순서대로 잇는다. */
-const pages = sections.flatMap((section) => section.pages)
+export const sections = [guide, foundations, ...components].map((section) => ({
+  title: section.title,
+  pages: section.pages.map((page): DocPage => ({ ...page, section: section.title })),
+}))
 
-/** 머리 · 모바일 메뉴에 거는 큰 갈래. 부품은 첫 장으로 간다. */
-export const links = [
-  { href: '/tokens', label: 'TOKENS' },
-  { href: '/type', label: 'TYPE' },
-  { href: '/components/button', label: 'COMPONENTS' },
-  { href: '/css', label: 'CSS' },
-]
+/** 이전 · 다음 · 검색이 도는 순서. 사이드바 순서와 같다. */
+export const pages = sections.flatMap((section) => section.pages)
 
-/** 주소에 맞는 페이지 순번. 모르는 주소는 첫 장(설치). */
+/** 옮긴 주소. 옛 목록은 첫 부품으로, 제목에서 만들던 `follow` 는 export 이름으로. */
+export const moved: Record<string, string> = {
+  '/components': '/components/button',
+  '/components/follow': '/components/follow-button',
+}
+
+/** 주소에 맞는 페이지 순번. 모르는 주소는 첫 장(시작하기). */
 export const pageIndex = (path: string) =>
   Math.max(
     0,
     pages.findIndex((page) => page.href === path),
   )
-
-export const pageAt = (at: number) => pages[at]
-
-function NavList({ current }: { current: DocPage }) {
-  return (
-    <>
-      {sections.map((section) => (
-        <div key={section.title} className={styles.tocGroup}>
-          <Text variant="meta" tone="fg-3">
-            {section.title}
-          </Text>
-          {section.pages.map((page) => (
-            <a
-              key={page.href}
-              href={page.href}
-              aria-current={page === current ? 'page' : undefined}
-              className={styles.tocLink}
-            >
-              {page.label}
-            </a>
-          ))}
-        </div>
-      ))}
-    </>
-  )
-}
-
-function PagerLink({ page, label }: { page?: DocPage; label: string }) {
-  if (!page) return <span />
-  return (
-    <a href={page.href} className={styles.pagerLink}>
-      <Text as="span" variant="meta" tone="fg-3">
-        {label}
-      </Text>
-      <Text as="span" variant="label">
-        {page.label}
-      </Text>
-    </a>
-  )
-}
-
-/** 모든 페이지의 틀 — 사이드바(데스크톱) · 목차 접기(모바일) · 본문 · 이전/다음. */
-export function DocsLayout({ at }: { at: number }) {
-  const current = pages[at]
-  return (
-    <div className={styles.docs}>
-      <nav aria-label="문서" className={styles.toc}>
-        <NavList current={current} />
-      </nav>
-      <div className={styles.article}>
-        <details className={styles.mobileToc}>
-          <summary className={styles.mobileTocSummary}>INDEX · {current.label}</summary>
-          <nav aria-label="문서" className={styles.mobileTocList}>
-            <NavList current={current} />
-          </nav>
-        </details>
-        {current.page}
-        <nav aria-label="이전 · 다음" className={styles.pager}>
-          <PagerLink page={pages[at - 1]} label="PREV" />
-          <PagerLink page={pages[at + 1]} label="NEXT" />
-        </nav>
-      </div>
-    </div>
-  )
-}

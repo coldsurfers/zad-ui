@@ -39,7 +39,7 @@ export const atoms: ComponentGroup = {
   note: '제일 작은 부품이다. 다른 부품 안에 들어간다.',
   docs: [
     {
-      title: 'BUTTON',
+      component: 'Button',
       note: '행동 하나. Focus 는 키보드로 왔을 때 보이는 fg 2px 테두리다. Hover · Focus 는 마우스 · Tab 으로 확인. 예시 문구.',
       code: `import { Button, ButtonLink, Mark } from '@coldsurfers/zad-ui'
 
@@ -78,7 +78,7 @@ export const atoms: ComponentGroup = {
       ),
     },
     {
-      title: 'TAG',
+      component: 'Tag',
       note: '공연 · 앨범에 붙는 짧은 꼬리표. 글자는 영문만. 예시 문구.',
       code: `import { Tag } from '@coldsurfers/zad-ui'
 
@@ -96,7 +96,7 @@ export const atoms: ComponentGroup = {
       ),
     },
     {
-      title: 'ICON',
+      component: 'Icon',
       note: '24px 선 아이콘 여섯 개. 글자 버튼이 먼저이고, 아이콘은 줄 끝 · 닫기 · 재생에만 쓴다.',
       code: `import { Icon } from '@coldsurfers/zad-ui'
 
@@ -120,7 +120,7 @@ export const atoms: ComponentGroup = {
       ),
     },
     {
-      title: 'MARK',
+      component: 'Mark',
       note: '남의 브랜드 표식 둘. 색은 그 브랜드가 정한 값 그대로다(Apple 은 글자 색). 로그인 버튼 앞에만 쓴다.',
       code: `import { Button, Mark } from '@coldsurfers/zad-ui'
 
@@ -137,7 +137,7 @@ export const atoms: ComponentGroup = {
       ),
     },
     {
-      title: 'FOLLOW',
+      component: 'FollowButton',
       note: '팀 따라가기. 누르면 Following 으로 바뀌고, 다음 공연이 잡히는 날 메일이 간다.',
       code: `import { FollowButton } from '@coldsurfers/zad-ui'
 
@@ -159,7 +159,7 @@ const [following, setFollowing] = useState(false)
       ),
     },
     {
-      title: 'INPUT',
+      component: 'Input',
       note: '메일 받기와 검색. 안내 문구와 입력값을 따로 둔다. 오류도 분홍 한 색으로 낸다. 예시 문구.',
       code: `import { Input } from '@coldsurfers/zad-ui'
 
@@ -189,7 +189,7 @@ const [following, setFollowing] = useState(false)
       ),
     },
     {
-      title: 'SKELETON',
+      component: 'Skeleton',
       note: '불러오는 동안 글자 한 줄 자리. 막대는 대문자 높이, 폭은 부르는 쪽이 정한다. 천천히 숨 쉬고, 움직임 줄이기면 멈춘다.',
       code: `import { Skeleton } from '@coldsurfers/zad-ui'
 
@@ -207,7 +207,7 @@ const [following, setFollowing] = useState(false)
       ),
     },
     {
-      title: 'CHECKBOX',
+      component: 'Checkbox',
       note: '약관 동의 한 줄. 필수 · 선택 꼬리표는 끌 수 있다. 문서로 가는 글은 인스턴스에서 밑줄을 긋는다.',
       code: `import { Checkbox } from '@coldsurfers/zad-ui'
 
@@ -228,7 +228,7 @@ const [following, setFollowing] = useState(false)
       ),
     },
     {
-      title: 'THEME TOGGLE',
+      component: 'ThemeToggle',
       note: 'night · bone 고르기. 고른 쪽은 분홍 네모와 fg, 안 고른 쪽은 빈 네모와 fg-3. 데스크톱은 Site nav, 모바일은 Menu sheet 의 Has theme 로 켠다.',
       code: `import { ThemeToggle, useThemeMode } from '@coldsurfers/zad-ui'
 
