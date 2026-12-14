@@ -51,7 +51,7 @@ export const blocks: ComponentGroup = {
   note: '줄과 부품을 묶은 덩어리다. 여러 화면에 되풀이되는 것만 올렸다.',
   docs: [
     {
-      title: 'ART',
+      component: 'Art',
       note: '그림 칸. 사진 > 다음 공연 포스터 > 최근 포스터 > 글자 순으로 고른다. 포스터는 원본 그대로(FIT). 예시 포스터 KOPIS · 사진은 생성 이미지.',
       code: `import { Art } from '@coldsurfers/zad-ui'
 
@@ -88,7 +88,7 @@ export const blocks: ComponentGroup = {
       ),
     },
     {
-      title: 'PICK NOTE',
+      component: 'PickNote',
       note: '고른 사람의 한마디와 서명. 예시 문구.',
       code: `import { PickNote } from '@coldsurfers/zad-ui'
 
@@ -107,7 +107,7 @@ export const blocks: ComponentGroup = {
       ),
     },
     {
-      title: 'NEXT SHOW',
+      component: 'NextShow',
       note: '팀의 다음 공연과 따라가기. 자기 폭 480px 을 넘으면 Wide, 아래면 Narrow. 예시 문구.',
       code: `import { NextShow } from '@coldsurfers/zad-ui'
 
@@ -138,7 +138,7 @@ const [following, setFollowing] = useState(false)
       ),
     },
     {
-      title: 'TOAST',
+      component: 'Toast',
       note: '한 일에 대한 짧은 대답. 4초 뒤 사라진다. 예시 문구.',
       code: `import { Toast } from '@coldsurfers/zad-ui'
 
@@ -161,7 +161,7 @@ const [following, setFollowing] = useState(false)
       ),
     },
     {
-      title: 'SECTION HEAD',
+      component: 'SectionHead',
       note: '섹션 머리. 영문 제목 옆에 한글 설명, 오른쪽에 ALL 링크(끌 수 있음). 예시 문구.',
       code: `import { SectionHead } from '@coldsurfers/zad-ui'
 

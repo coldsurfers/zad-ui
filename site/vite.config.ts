@@ -3,6 +3,7 @@ import { vanillaExtractPlugin } from '@vanilla-extract/vite-plugin'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 import { buildTokensCss } from '../packages/zad-ui/scripts/tokens-css'
+import { zadProps } from './props-plugin'
 
 const source = (path: string) =>
   fileURLToPath(new URL(`../packages/zad-ui/src/${path}`, import.meta.url))
@@ -15,7 +16,12 @@ const inlineTokens = (): Plugin => ({
 
 /** 부품은 dist 가 아니라 소스를 문다. 고치면 빌드 없이 바로 보이고, VE 는 이 앱의 플러그인이 컴파일한다. */
 export default defineConfig({
-  plugins: [react(), vanillaExtractPlugin(), inlineTokens()],
+  plugins: [
+    react(),
+    vanillaExtractPlugin(),
+    inlineTokens(),
+    zadProps(source('index.ts'), fileURLToPath(new URL('..', import.meta.url))),
+  ],
   resolve: {
     alias: [
       { find: /^@coldsurfers\/zad-ui$/, replacement: source('index.ts') },

@@ -150,7 +150,7 @@ export const chrome: ComponentGroup = {
   note: '모든 화면의 위와 아래다. 데스크톱과 모바일을 한 세트의 변형으로 둔다. 화면 폭 768px 에서 갈리니 창 폭을 바꿔 본다.',
   docs: [
     {
-      title: 'SITE NAV',
+      component: 'SiteNav',
       note: '맨 위. 모바일 글자 버튼도 높이 48 이다. MENU 는 Menu sheet 를 연다. 예시 문구.',
       code: `import { SiteNav, useThemeMode } from '@coldsurfers/zad-ui'
 
@@ -205,7 +205,7 @@ const [mode, setMode] = useThemeMode()
       ),
     },
     {
-      title: 'FOOTER',
+      component: 'Footer',
       note: '맨 아래. 위는 브랜드 · 한 줄 · 문의와 링크 열, 아래 줄은 법무 둘과 출처 · 저작권. 개인정보 처리방침은 약관보다 밝다. 예시 문구.',
       code: `import { Footer } from '@coldsurfers/zad-ui'
 
@@ -237,7 +237,7 @@ const [mode, setMode] = useThemeMode()
       ),
     },
     {
-      title: 'MENU SHEET',
+      component: 'MenuSheet',
       note: '모바일 MENU 가 여는 전체 화면 메뉴. Esc · CLOSE 로 닫힌다. 예시 문구.',
       code: `import { MenuSheet } from '@coldsurfers/zad-ui'
 
@@ -257,7 +257,7 @@ const [mode, setMode] = useThemeMode()
       ),
     },
     {
-      title: 'DIALOG',
+      component: 'Dialog',
       note: '화면 위에 뜨는 창(로그인). 데스크톱은 가운데 440 창, 뒤는 bg 88% 막. 모바일은 화면 전체 시트. 내용은 Content 칸에 넣는다.',
       code: `import { Button, Dialog, Input } from '@coldsurfers/zad-ui'
 
