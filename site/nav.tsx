@@ -31,7 +31,7 @@ const guide: NavSection = {
       href: '/',
       title: '시작하기',
       description:
-        'yung zad 의 디자인 시스템입니다. night · bone 두 테마, 글자 10종, 부품 23종을 React 부품과 CSS 변수 한 장으로 냅니다.',
+        'yung zad 의 디자인 시스템입니다. night · bone 두 테마, 글자 10종, 부품 24종을 React 부품과 CSS 변수 한 장으로 냅니다.',
       body: <Intro />,
     },
     {
