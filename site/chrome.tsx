@@ -1,10 +1,13 @@
 import {
   Button,
+  ButtonLink,
+  button,
   Dialog,
   Footer,
   Input,
   Mark,
   MenuSheet,
+  Popover,
   SiteNav,
   Text,
   Theme,
@@ -253,6 +256,27 @@ const [mode, setMode] = useThemeMode()
       Demo: () => (
         <Specimen name="menu-sheet-open" caption="dialog 상자는 열린 뒤 menu-sheet 로 잽니다">
           <MenuSheetSpecimen />
+        </Specimen>
+      ),
+    },
+    {
+      component: 'Popover',
+      note: '누르면 아래로 뜨는 작은 상자(글 머리 ⋯ 메뉴). 바깥을 누르거나 Esc 로 닫힙니다. 열린 다른 상자도 같이 닫혀 하나만 남습니다. 예시 문구.',
+      code: `import { ButtonLink, Popover } from '@coldsurfers/zad-ui'
+
+// 바깥 닫기는 스크립트라 부르는 쪽이 클라이언트 부품입니다('use client')
+<Popover trigger={<MoreIcon />} triggerLabel="더 보기" triggerClassName={iconButton}>
+  <ButtonLink variant="text" href="?panel=report">REPORT</ButtonLink>
+</Popover>`,
+      Demo: () => (
+        <Specimen name="popover" caption="누르면 열립니다. 바깥이나 Esc 로 닫힙니다" width={320}>
+          <div className={styles.popoverStage}>
+            <Popover trigger="MORE" triggerClassName={button.text}>
+              <ButtonLink variant="text" href="#report">
+                REPORT
+              </ButtonLink>
+            </Popover>
+          </div>
         </Specimen>
       ),
     },

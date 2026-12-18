@@ -1,7 +1,7 @@
 {
   "name": "@coldsurfers/zad-ui",
   "version": "0.1.0",
-  "description": "zad-ui — yung zad 디자인 시스템. night · bone 두 테마의 토큰 · 글자 10종 · 부품 23종(React + vanilla-extract 컴파일본)과 CSS 변수 한 장.",
+  "description": "zad-ui — yung zad 디자인 시스템. night · bone 두 테마의 토큰 · 글자 10종 · 부품 24종(React + vanilla-extract 컴파일본)과 CSS 변수 한 장.",
   "type": "module",
   "license": "UNLICENSED",
   "repository": {

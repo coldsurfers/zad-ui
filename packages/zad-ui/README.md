@@ -1,6 +1,6 @@
 # @coldsurfers/zad-ui
 
-yung zad 디자인 시스템. night · bone 두 테마, 글자 10종, 부품 23종. 문서는 https://ui.coldsurf.io
+yung zad 디자인 시스템. night · bone 두 테마, 글자 10종, 부품 24종. 문서는 https://ui.coldsurf.io
 
 ## 설치
 

@@ -1,4 +1,5 @@
 export * from './dialog'
 export * from './footer'
 export * from './menu-sheet'
+export * from './popover'
 export * from './site-nav'

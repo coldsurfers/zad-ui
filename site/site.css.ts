@@ -494,6 +494,14 @@ export const box = style({
   maxInlineSize: '100%',
 })
 
+/** Popover 예시 — 상자가 오른쪽 끝에 맞춰 뜨니 누르는 칸을 오른쪽에 두고, 열린 상자 높이만큼 비워 둔다. */
+export const popoverStage = style({
+  display: 'flex',
+  justifyContent: 'flex-end',
+  alignItems: 'flex-start',
+  blockSize: 120,
+})
+
 /** Dialog 예시 내용 — 소셜 두 줄 · 메일 칸. 버튼은 칸 폭을 채운다. */
 export const stack = style({
   display: 'flex',
