@@ -75,6 +75,7 @@ changesets → GitHub Packages. changeset 이 쌓인 채 main 에 오르면 vers
 | 2026-12-14 | Props 표는 옮겨 적지 않고 빌드 때 타입에서 뽑는다(`site/props-plugin.ts` → `virtual:zad-props`). 진입점이 내보내는 `XxxProps` 마다 패키지 안에서 선언된 prop · JSDoc 만, 갈래 타입은 합치고 글자 유니온은 선언 순서로 펼친다. `ComponentProps<'tag'>` 는 「나머지 속성은 루트로」 한 줄, 소스 링크는 타입 파일 폴더 | 표를 손으로 쓰면 타입과 갈라진다. 타입이 정본이라 부품을 고치면 표가 따라온다 |
 | 2026-12-14 | CSS 변수 접두(`--yz-`) · localStorage 키(`yz-theme`)는 그대로 둔다 | Figma 변수 코드 이름이 `--yz-` 다. 바꾸려면 Figma 코드 문법과 소비처를 같이 옮겨야 해서 따로 정한다(남은 결정) |
 | 2026-12-18 | Popover(CHROME)를 넣었다. 네이티브 `<details>` 위에 바깥 `pointerdown` · Esc 닫기를 얹는다. 상자는 누르는 칸 아래 8 · 오른쪽 끝 · 안 8 16 · line-strong 선(inset). 누르는 칸 겉모양은 `triggerClassName` 으로 부르는 쪽이 준다. 24종. Figma 시트에는 아직 없다 | 사용자 요청(12-18) — 「이런 팝업은 무조건 바깥을 누르면 닫히게」. yungzad-coldsurf 글 머리 ⋯ 메뉴(시안 `3296:6640`)가 앱 `<details>` 라 바깥을 눌러도 안 닫혔다. 브라우저 `popover` 는 바깥 닫기가 공짜지만 맨 위 층에 떠서 자리를 잡으려면 anchor positioning 이 필요하다. Safari 26 · Firefox 147 부터라 iOS 18 에서 상자가 화면 가운데로 간다. `<details>` 는 자리를 지금처럼 잡고 스크립트 전에도 열린다. 대신 부르는 쪽이 클라이언트 부품이다 |
+| 2026-12-22 | Button 에 `loading` 을 넣었다. 글 앞에 12px 호(굵기 2, 왼쪽 위 1/4 이 빔)가 0.8s 로 돌고 글은 45% 로 흐려진다. Primary 는 on-brand, Outline · Text 는 brand. 아이콘이 있으면 호가 그 자리를 대신하고, 없으면 폭이 20 늘어난다. 움직임 줄이기면 호가 Figma 정지 프레임 그대로 멈춘다. hover 를 끄고 커서는 progress. 누름은 `onClick` 에서 `preventDefault` 로 막고 `aria-busy` · `aria-disabled` 를 건다. Figma 는 State=Loading 세 변형(`3559:1166` · `3559:1170` · `3559:1174`), bone 시트도 비췄다. 15 변형 | 사용자 요청(12-22) 「비동기 처리일 때 버튼 등에 loading ui」. 팀 스튜디오 SAVE 가 사진을 올리는 동안 아무 표시가 없었다. 처음엔 상자 아래 2px 막대가 흐르는 안이었는데, 멈춘 화면에서 밑줄 · 선택 표시로 읽혔다(「이게 왜 로딩이야?」). 점 셋 · 도는 호 · 줄무늬 셋을 나란히 그려 사용자가 도는 호를 골랐다. 폭이 20 느는 것은 받아들였다. 글을 SAVING 으로 바꾸지 않는다. 문구를 버튼마다 정해야 하고 폭이 문구마다 바뀐다. `disabled` 는 쓰지 않는다. 제출 이벤트 뒤 같은 마이크로태스크에서 다시 그리면 제출 중인 버튼의 name · value 가 폼 값에서 빠진다(앱이 이미 `aria-disabled` 로 쓰던 이유). Enter 암묵 제출도 기본 버튼 click 을 거쳐 같은 가드에 걸린다. 상태라 `loading` 은 클라이언트 부품에서만 켠다 |
 
 ## 남은 결정
 
@@ -83,6 +84,6 @@ changesets → GitHub Packages. changeset 이 쌓인 채 main 에 오르면 vers
 
 ## 범위
 
-- ✅ 토큰 · 테마 · 글자 10종 · 부품 24종 · 아이콘 6 · 표식 2 · tokens.css · 문서 사이트 · 발행 워크플로
+- ✅ 토큰 · 테마 · 글자 10종 · 부품 24종(Button Loading 포함) · 아이콘 6 · 표식 2 · tokens.css · 문서 사이트 · 발행 워크플로
 - ⏸ Code Connect · 예매처 0곳 안내 줄 · 토스트 자리(화면 아래 고정)는 소비 화면이 붙일 때
 - ❌ Button Size 축 · Filter chip · Empty state · Venue card(시안에서 뺀 것)

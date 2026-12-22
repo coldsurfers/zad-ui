@@ -40,13 +40,16 @@ export const atoms: ComponentGroup = {
   docs: [
     {
       component: 'Button',
-      note: '행동 하나. Focus 는 키보드로 왔을 때 보이는 fg 2px 테두리입니다. Hover · Focus 는 마우스 · Tab 으로 확인. 예시 문구.',
+      note: '행동 하나. Focus 는 키보드로 왔을 때 보이는 fg 2px 테두리입니다. Loading 은 비동기 처리 중이고, 글 앞에서 호가 돌고 글이 흐려지며 누름을 막습니다. Hover · Focus 는 마우스 · Tab 으로 확인. 예시 문구.',
       code: `import { Button, ButtonLink, Mark } from '@coldsurfers/zad-ui'
 
 <Button variant="primary">LISTEN</Button>
 <Button variant="outline" disabled>LISTEN</Button>
 <Button variant="text">LISTEN</Button>
 <Button variant="outline" icon={<Mark name="google" />}>GOOGLE</Button>
+
+// 처리 중 — 폼이 제출되는 동안 켭니다
+<Button variant="primary" type="submit" loading={saving}>SAVE</Button>
 
 // 주소로 가는 버튼은 a 로 그립니다
 <ButtonLink variant="outline" href="/me">ME</ButtonLink>`,
@@ -62,6 +65,15 @@ export const atoms: ComponentGroup = {
               caption={`${variant} · Disabled`}
             >
               <Button variant={variant} disabled>
+                LISTEN
+              </Button>
+            </Specimen>,
+            <Specimen
+              key={`${variant}-loading`}
+              name={`button-${variant}-loading`}
+              caption={`${variant} · Loading`}
+            >
+              <Button variant={variant} loading>
                 LISTEN
               </Button>
             </Specimen>,
